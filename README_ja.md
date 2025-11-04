@@ -137,6 +137,13 @@ uvx（Docker不要）の場合:
 - **delete_chat**: IDでチャットを削除
   - パラメータ: `chat_id`（必須）
 
+### オーディオ
+
+- **download_audio**: 特定の時間範囲のPendantからのオーディオをOgg Opusファイルとしてダウンロード
+  - リクエストする時間範囲は2時間（7,200,000 ms）以下である必要があります
+  - Base64エンコードされたオーディオデータを返します
+  - パラメータ: `start_ms`（必須）, `end_ms`（必須）, `audio_source`（デフォルト: "pendant"）
+
 ## API仕様
 
 このMCPサーバーは、以下のドキュメントに記載されているLimitless APIを実装しています:

@@ -1,6 +1,7 @@
 """MCP server implementation for Limitless API."""
 
 import asyncio
+import base64
 import json
 import os
 from typing import Any
@@ -199,6 +200,30 @@ async def list_tools() -> list[Tool]:
                 "required": ["chat_id"],
             },
         ),
+        Tool(
+            name="download_audio",
+            description="Download audio from your Pendant as Ogg Opus files for a specific time range. The requested time range must be 2 hours (7,200,000 ms) or less.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "start_ms": {
+                        "type": "integer",
+                        "description": "Start time in milliseconds. Must be non-negative and less than end_ms.",
+                    },
+                    "end_ms": {
+                        "type": "integer",
+                        "description": "End time in milliseconds. Must be non-negative and greater than start_ms. The duration between start_ms and end_ms cannot exceed 2 hours (7,200,000 ms).",
+                    },
+                    "audio_source": {
+                        "type": "string",
+                        "enum": ["pendant"],
+                        "default": "pendant",
+                        "description": "Audio source to download from.",
+                    },
+                },
+                "required": ["start_ms", "end_ms"],
+            },
+        ),
     ]
 
 
@@ -260,6 +285,19 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
             )
         elif name == "delete_chat":
             result = await client.delete_chat(arguments["chat_id"])
+        elif name == "download_audio":
+            audio_data = await client.download_audio(
+                start_ms=arguments["start_ms"],
+                end_ms=arguments["end_ms"],
+                audio_source=arguments.get("audio_source", "pendant"),
+            )
+            # Return base64 encoded audio data
+            result = {
+                "audio_data_base64": base64.b64encode(audio_data).decode("utf-8"),
+                "format": "ogg",
+                "codec": "opus",
+                "size_bytes": len(audio_data),
+            }
         else:
             return [
                 TextContent(

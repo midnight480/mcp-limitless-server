@@ -137,6 +137,13 @@ For uvx (no Docker):
 - **delete_chat**: Delete a chat by ID
   - Parameters: `chat_id` (required)
 
+### Audio
+
+- **download_audio**: Download audio from your Pendant as Ogg Opus files for a specific time range
+  - The requested time range must be 2 hours (7,200,000 ms) or less
+  - Returns base64-encoded audio data
+  - Parameters: `start_ms` (required), `end_ms` (required), `audio_source` (default: "pendant")
+
 ## API Specification
 
 This MCP server implements the Limitless API as documented in:
