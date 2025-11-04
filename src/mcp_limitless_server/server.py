@@ -58,8 +58,8 @@ async def list_tools() -> list[Tool]:
                     },
                     "include_markdown": {
                         "type": "boolean",
-                        "default": True,
-                        "description": "Whether to include markdown content in the response.",
+                        "default": False,
+                        "description": "Whether to include markdown content in the response. Default is False to reduce response size.",
                     },
                     "include_headings": {
                         "type": "boolean",
@@ -77,8 +77,8 @@ async def list_tools() -> list[Tool]:
                     },
                     "include_contents": {
                         "type": "boolean",
-                        "default": True,
-                        "description": "Whether to include structured contents in the response.",
+                        "default": False,
+                        "description": "Whether to include structured contents in the response. Default is False to reduce response size. Note that contents are automatically excluded when more than 25 results are returned, regardless of this parameter.",
                     },
                     "search": {
                         "type": "string",
@@ -253,11 +253,11 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
                 end=arguments.get("end"),
                 cursor=arguments.get("cursor"),
                 direction=arguments.get("direction", "desc"),
-                include_markdown=arguments.get("include_markdown", True),
+                include_markdown=arguments.get("include_markdown", False),
                 include_headings=arguments.get("include_headings", True),
                 is_starred=arguments.get("is_starred"),
                 limit=arguments.get("limit", 100),
-                include_contents=arguments.get("include_contents", True),
+                include_contents=arguments.get("include_contents", False),
                 search=arguments.get("search"),
             )
         elif name == "get_lifelog":
