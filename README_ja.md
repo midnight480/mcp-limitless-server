@@ -117,7 +117,7 @@ uvx（Docker不要）の場合:
 
 - **get_lifelogs**: オプションのフィルタリングを使用してライフログのリストを取得
   - 日付/時間フィルタリング、検索、ページネーションなどをサポート
-  - パラメータ: `timezone`, `date`, `start`, `end`, `cursor`, `direction`, `include_markdown`, `include_headings`, `is_starred`, `limit`, `include_contents`, `search`
+  - パラメータ: `timezone`, `date`, `start`, `end`, `cursor`, `direction`, `include_markdown`, `include_headings`, `is_starred`, `limit`（デフォルト: 100、最大: 100）, `include_contents`, `search`
 
 - **get_lifelog**: IDで単一のライフログエントリを取得
   - パラメータ: `lifelog_id`（必須）, `timezone`, `include_markdown`, `include_headings`, `include_contents`

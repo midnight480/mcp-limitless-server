@@ -117,7 +117,7 @@ For uvx (no Docker):
 
 - **get_lifelogs**: Get a list of lifelogs with optional filtering
   - Supports date/time filtering, search, pagination, and more
-  - Parameters: `timezone`, `date`, `start`, `end`, `cursor`, `direction`, `include_markdown`, `include_headings`, `is_starred`, `limit`, `include_contents`, `search`
+  - Parameters: `timezone`, `date`, `start`, `end`, `cursor`, `direction`, `include_markdown`, `include_headings`, `is_starred`, `limit` (default: 100, max: 100), `include_contents`, `search`
 
 - **get_lifelog**: Get a single lifelog entry by ID
   - Parameters: `lifelog_id` (required), `timezone`, `include_markdown`, `include_headings`, `include_contents`

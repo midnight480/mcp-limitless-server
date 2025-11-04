@@ -72,7 +72,8 @@ async def list_tools() -> list[Tool]:
                     },
                     "limit": {
                         "type": "integer",
-                        "description": "Maximum number of entries to return. Upper limit is 100.",
+                        "description": "Maximum number of entries to return. Upper limit is 100. Default is 100 if not specified.",
+                        "default": 100,
                     },
                     "include_contents": {
                         "type": "boolean",
@@ -255,7 +256,7 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
                 include_markdown=arguments.get("include_markdown", True),
                 include_headings=arguments.get("include_headings", True),
                 is_starred=arguments.get("is_starred"),
-                limit=arguments.get("limit"),
+                limit=arguments.get("limit", 100),
                 include_contents=arguments.get("include_contents", True),
                 search=arguments.get("search"),
             )
