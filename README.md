@@ -205,9 +205,5 @@ mcp-limitless-server/
 
 ## License
 
-[Add your license here]
-
-## Contributing
-
-[Add contribution guidelines here]
+MIT License
 
